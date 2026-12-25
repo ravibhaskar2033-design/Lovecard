@@ -1,1 +1,351 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoveCard - Digital Greetings</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#260018,#72003c,#180020);
+color:white;
+min-height:100vh;
+padding:20px;
+text-align:center;
+}
+
+h1{
+color:#ff8dbb;
+font-size:35px;
+margin:20px 0 8px;
+}
+
+.subtitle{color:#ffd2e5;margin-bottom:25px}
+
+.container{
+max-width:440px;
+margin:auto;
+background:#ffffff12;
+border:1px solid #ffffff30;
+border-radius:22px;
+padding:22px;
+box-shadow:0 10px 35px #0006;
+}
+
+input{
+width:100%;
+padding:15px;
+border:1px solid #ff8dbb;
+border-radius:12px;
+margin:9px 0;
+font-size:16px;
+outline:none;
+}
+
+label{display:block;text-align:left;margin-top:12px}
+
+.themes{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+margin:15px 0;
+}
+
+.theme{
+padding:13px 5px;
+border:1px solid #ff8dbb;
+border-radius:12px;
+background:#ffffff15;
+color:white;
+cursor:pointer;
+}
+
+.theme.active{
+background:#ff287d;
+border-color:white;
+}
+
+button{
+border:0;
+border-radius:12px;
+padding:14px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.create{
+width:100%;
+background:linear-gradient(90deg,#ff287d,#ff8b43);
+color:white;
+margin-top:10px;
+}
+
+.share{
+background:#168d4a;
+color:white;
+width:100%;
+margin-top:12px;
+}
+
+.copy{
+background:#444;
+color:white;
+width:100%;
+margin-top:10px;
+}
+
+#cardScreen{display:none}
+
+.card{
+margin:25px auto;
+padding:30px 15px;
+min-height:350px;
+border-radius:22px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+position:relative;
+}
+
+.red{background:linear-gradient(145deg,#8b0000,#ff1744)}
+.pink{background:linear-gradient(145deg,#ff8ab8,#a90059)}
+.gold{background:linear-gradient(145deg,#6b3700,#e7ad32)}
+.purple{background:linear-gradient(145deg,#27004d,#a300ad)}
+.rose{background:linear-gradient(145deg,#7d153d,#ed7396)}
+
+.heart{
+font-size:65px;
+animation:beat 1s infinite alternate;
+}
+
+@keyframes beat{
+to{transform:scale(1.25)}
+}
+
+.card h2{
+font-size:29px;
+margin:15px 0;
+}
+
+.message{
+font-size:19px;
+line-height:1.7;
+padding:10px;
+}
+
+.envelope{
+font-size:85px;
+cursor:pointer;
+animation:float 1.5s infinite alternate;
+}
+
+@keyframes float{
+to{transform:translateY(-12px)}
+}
+
+.openBtn{
+background:white;
+color:#c00055;
+margin-top:15px;
+}
+
+#loveMessage{display:none}
+
+.small{
+font-size:12px;
+color:#ffd2e5;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>❤️ LoveCard ❤️</h1>
+<p class="subtitle">Make a beautiful greeting for someone special</p>
+
+<div class="container" id="createScreen">
+
+<h2>💌 Create Your Love Card</h2>
+
+<label>Your Name</label>
+<input id="sender" placeholder="Enter your name">
+
+<label>Her Name</label>
+<input id="receiver" placeholder="Enter her name">
+
+<label>Select Card Design</label>
+
+<div class="themes">
+<button class="theme active" data-theme="red">❤️ Red Love</button>
+<button class="theme" data-theme="pink">💗 Pink Love</button>
+<button class="theme" data-theme="gold">✨ Golden</button>
+<button class="theme" data-theme="purple">💜 Purple</button>
+<button class="theme" data-theme="rose">🌹 Rose</button>
+</div>
+
+<button class="create" onclick="createCard()">
+Create My Love Card ❤️
+</button>
+
+<p class="small">Made with LoveCard ❤️</p>
+</div>
+
+<div class="container" id="cardScreen">
+
+<h2>💌 A Special Message</h2>
+
+<div class="card" id="card">
+<div id="envelopeScreen">
+<div class="envelope">💌</div>
+<h2>A Letter For You</h2>
+<p>Someone has a special message for you!</p>
+<button class="openBtn" onclick="openCard()">
+Open My Love Letter ❤️
+</button>
+</div>
+
+<div id="loveMessage">
+<div class="heart">❤️</div>
+<h2 id="girlName"></h2>
+<h2>I LOVE YOU ❤️</h2>
+<p class="message" id="loveText"></p>
+<p id="fromName"></p>
+<div class="heart">💕</div>
+</div>
+</div>
+
+<button class="share" onclick="shareWhatsApp()">
+Share on WhatsApp 💚
+</button>
+
+<button class="copy" onclick="copyLink()">
+Copy Card Link 🔗
+</button>
+
+<button class="copy" onclick="location.href=location.pathname">
+Create Another Card
+</button>
+
+<p class="small">LoveCard - Spread Happiness ❤️</p>
+</div>
+
+<script>
+
+let selectedTheme="red";
+let cardLink="";
+
+document.querySelectorAll(".theme").forEach(btn=>{
+btn.addEventListener("click",()=>{
+document.querySelectorAll(".theme").forEach(b=>{
+b.classList.remove("active");
+});
+btn.classList.add("active");
+selectedTheme=btn.dataset.theme;
+});
+});
+
+function createCard(){
+
+const sender=document.getElementById("sender").value.trim();
+const receiver=document.getElementById("receiver").value.trim();
+
+if(!sender || !receiver){
+alert("Please enter both names ❤️");
+return;
+}
+
+const params=new URLSearchParams();
+params.set("from",sender);
+params.set("to",receiver);
+params.set("theme",selectedTheme);
+
+cardLink=location.origin+location.pathname+"?"+params.toString();
+
+showCard(sender,receiver,selectedTheme);
+}
+
+function showCard(sender,receiver,theme){
+
+document.getElementById("createScreen").style.display="none";
+document.getElementById("cardScreen").style.display="block";
+
+const card=document.getElementById("card");
+card.className="card "+theme;
+
+document.getElementById("girlName").textContent=
+"Dear "+receiver+" ❤️";
+
+document.getElementById("fromName").textContent=
+"With Love, "+sender+" 💌";
+
+document.getElementById("loveText").textContent=
+" "+receiver+", you are very special. Sending you lots of love and happiness! ❤️";
+
+document.getElementById("envelopeScreen").style.display="block";
+document.getElementById("loveMessage").style.display="none";
+
+window.scrollTo(0,0);
+}
+
+function openCard(){
+
+document.getElementById("envelopeScreen").style.display="none";
+document.getElementById("loveMessage").style.display="block";
+
+}
+
+function shareWhatsApp(){
+
+if(!cardLink){
+alert("Please create a card first!");
+return;
+}
+
+const text="❤️ I have made a special greeting card for you! Open it here: "+cardLink;
+
+window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+
+}
+
+async function copyLink(){
+
+if(!cardLink){
+alert("Please create a card first!");
+return;
+}
+
+try{
+await navigator.clipboard.writeText(cardLink);
+alert("Card link copied! ❤️");
+}catch(e){
+prompt("Copy your card link:",cardLink);
+}
+
+}
+
+// Open shared card automatically
+
+const params=new URLSearchParams(location.search);
+const from=params.get("from");
+const to=params.get("to");
+const theme=params.get("theme");
+
+if(from && to){
+const allowed=["red","pink","gold","purple","rose"];
+const safeTheme=allowed.includes(theme)?theme:"red";
+
+cardLink=location.href;
+showCard(from,to,safeTheme);
+}
+
+</script>
+</body>
+</html>
