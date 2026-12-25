@@ -4,185 +4,72 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LoveCard - Digital Greetings</title>
-
+<title>LoveCard ❤️ Digital Greetings</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 body{
 font-family:Arial,sans-serif;
-background:linear-gradient(135deg,#260018,#72003c,#180020);
-color:white;
-min-height:100vh;
-padding:20px;
-text-align:center;
+background:linear-gradient(135deg,#25001e,#790044,#21002e);
+color:white;min-height:100vh;padding:20px;text-align:center
 }
-
-h1{
-color:#ff8dbb;
-font-size:35px;
-margin:20px 0 8px;
-}
-
+h1{color:#ff91bd;font-size:36px;margin:20px 0 8px}
 .subtitle{color:#ffd2e5;margin-bottom:25px}
-
 .container{
-max-width:440px;
-margin:auto;
-background:#ffffff12;
-border:1px solid #ffffff30;
-border-radius:22px;
-padding:22px;
-box-shadow:0 10px 35px #0006;
+max-width:450px;margin:auto;background:#ffffff12;
+border:1px solid #ffffff35;border-radius:22px;
+padding:22px;box-shadow:0 10px 35px #0006
 }
-
 input{
-width:100%;
-padding:15px;
-border:1px solid #ff8dbb;
-border-radius:12px;
-margin:9px 0;
-font-size:16px;
-outline:none;
+width:100%;padding:15px;border:1px solid #ff8dbb;
+border-radius:12px;margin:10px 0;font-size:16px
 }
-
 label{display:block;text-align:left;margin-top:12px}
-
-.themes{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:10px;
-margin:15px 0;
-}
-
-.theme{
-padding:13px 5px;
-border:1px solid #ff8dbb;
-border-radius:12px;
-background:#ffffff15;
-color:white;
-cursor:pointer;
-}
-
-.theme.active{
-background:#ff287d;
-border-color:white;
-}
-
-button{
-border:0;
-border-radius:12px;
-padding:14px;
-font-size:16px;
-font-weight:bold;
-cursor:pointer;
-}
-
-.create{
-width:100%;
-background:linear-gradient(90deg,#ff287d,#ff8b43);
-color:white;
-margin-top:10px;
-}
-
-.share{
-background:#168d4a;
-color:white;
-width:100%;
-margin-top:12px;
-}
-
-.copy{
-background:#444;
-color:white;
-width:100%;
-margin-top:10px;
-}
-
+.themes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}
+button{border:0;border-radius:12px;padding:14px;font-size:15px;font-weight:bold;cursor:pointer}
+.theme{background:#ffffff20;color:white;border:1px solid #ff8dbb}
+.theme.active{background:#ff287d}
+.create{width:100%;background:linear-gradient(90deg,#ff287d,#ff8b43);color:white}
 #cardScreen{display:none}
-
 .card{
-margin:25px auto;
-padding:30px 15px;
-min-height:350px;
-border-radius:22px;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-overflow:hidden;
-position:relative;
+margin:20px auto;padding:25px 14px;min-height:390px;
+border-radius:22px;display:flex;align-items:center;
+justify-content:center;flex-direction:column;
 }
-
 .red{background:linear-gradient(145deg,#8b0000,#ff1744)}
 .pink{background:linear-gradient(145deg,#ff8ab8,#a90059)}
 .gold{background:linear-gradient(145deg,#6b3700,#e7ad32)}
 .purple{background:linear-gradient(145deg,#27004d,#a300ad)}
 .rose{background:linear-gradient(145deg,#7d153d,#ed7396)}
-
-.heart{
-font-size:65px;
-animation:beat 1s infinite alternate;
-}
-
-@keyframes beat{
-to{transform:scale(1.25)}
-}
-
-.card h2{
-font-size:29px;
-margin:15px 0;
-}
-
-.message{
-font-size:19px;
-line-height:1.7;
-padding:10px;
-}
-
-.envelope{
-font-size:85px;
-cursor:pointer;
-animation:float 1.5s infinite alternate;
-}
-
-@keyframes float{
-to{transform:translateY(-12px)}
-}
-
-.openBtn{
-background:white;
-color:#c00055;
-margin-top:15px;
-}
-
+.heart{font-size:65px;animation:beat 1s infinite alternate}
+@keyframes beat{to{transform:scale(1.2)}}
+.envelope{font-size:85px;animation:float 1.5s infinite alternate}
+@keyframes float{to{transform:translateY(-12px)}}
+.openBtn{background:white;color:#c00055;margin-top:18px}
+.message{font-size:19px;line-height:1.8;padding:15px}
+.language{display:flex;gap:10px;margin:12px 0}
+.language button{flex:1;background:#ffffff20;color:white;border:1px solid white}
+.language button.active{background:#ff287d}
+.share{background:#168d4a;color:white;width:100%;margin-top:12px}
+.copy{background:#444;color:white;width:100%;margin-top:10px}
+.small{font-size:12px;color:#ffd2e5;margin-top:20px}
 #loveMessage{display:none}
-
-.small{
-font-size:12px;
-color:#ffd2e5;
-margin-top:20px;
-}
 </style>
 </head>
-
 <body>
 
 <h1>❤️ LoveCard ❤️</h1>
-<p class="subtitle">Make a beautiful greeting for someone special</p>
+<p class="subtitle">Make a beautiful card for someone special</p>
 
 <div class="container" id="createScreen">
-
 <h2>💌 Create Your Love Card</h2>
 
-<label>Your Name</label>
+<label>Your Name / आपका नाम</label>
 <input id="sender" placeholder="Enter your name">
 
-<label>Her Name</label>
+<label>Her Name / उनका नाम</label>
 <input id="receiver" placeholder="Enter her name">
 
-<label>Select Card Design</label>
-
+<label>Select Card Design / डिजाइन चुनें</label>
 <div class="themes">
 <button class="theme active" data-theme="red">❤️ Red Love</button>
 <button class="theme" data-theme="pink">💗 Pink Love</button>
@@ -191,161 +78,165 @@ margin-top:20px;
 <button class="theme" data-theme="rose">🌹 Rose</button>
 </div>
 
-<button class="create" onclick="createCard()">
-Create My Love Card ❤️
-</button>
-
+<button class="create" onclick="createCard()">Create My Love Card ❤️</button>
 <p class="small">Made with LoveCard ❤️</p>
 </div>
 
 <div class="container" id="cardScreen">
-
 <h2>💌 A Special Message</h2>
 
-<div class="card" id="card">
+<div class="language">
+<button id="hindiBtn" onclick="setLanguage('hi')">हिन्दी 🇮🇳</button>
+<button id="englishBtn" onclick="setLanguage('en')">English 🇬🇧</button>
+</div>
+
+<div class="card red" id="card">
 <div id="envelopeScreen">
 <div class="envelope">💌</div>
-<h2>A Letter For You</h2>
-<p>Someone has a special message for you!</p>
-<button class="openBtn" onclick="openCard()">
-Open My Love Letter ❤️
-</button>
+<h2 id="letterTitle">तुम्हारे लिए एक खत</h2>
+<p id="letterSubtitle">किसी ने तुम्हारे लिए कुछ खास भेजा है!</p>
+<button class="openBtn" onclick="openCard()" id="openButton">खोलें ❤️</button>
 </div>
 
 <div id="loveMessage">
 <div class="heart">❤️</div>
 <h2 id="girlName"></h2>
-<h2>I LOVE YOU ❤️</h2>
-<p class="message" id="loveText"></p>
+<h2 id="loveTitle">I LOVE YOU ❤️</h2>
+<p class="message" id="poem"></p>
 <p id="fromName"></p>
 <div class="heart">💕</div>
 </div>
 </div>
 
-<button class="share" onclick="shareWhatsApp()">
-Share on WhatsApp 💚
-</button>
-
-<button class="copy" onclick="copyLink()">
-Copy Card Link 🔗
-</button>
-
-<button class="copy" onclick="location.href=location.pathname">
-Create Another Card
-</button>
-
+<button class="share" onclick="shareWhatsApp()">Share on WhatsApp 💚</button>
+<button class="copy" onclick="copyLink()">Copy Card Link 🔗</button>
+<button class="copy" onclick="location.href=location.pathname">Create Another Card</button>
 <p class="small">LoveCard - Spread Happiness ❤️</p>
 </div>
 
 <script>
-
 let selectedTheme="red";
 let cardLink="";
+let currentLanguage="hi";
+let senderName="";
+let receiverName="";
+
+const poems={
+hi:[
+"तुम मेरी जिंदगी का वो खूबसूरत एहसास हो, जिसे मैं हर पल महसूस करना चाहता हूँ। ❤️",
+"चाँद की रोशनी से भी प्यारी हो तुम, मेरी हर खुशी की वजह हो तुम। 💖",
+"तुम्हारी मुस्कान मेरी दुनिया रोशन कर देती है, बस यूँ ही हमेशा मुस्कुराते रहना। 🌹",
+"हजारों ख्वाहिशों में बस एक ख्वाहिश है, तुम्हारा साथ हर जन्म में मिले। ❤️",
+"मेरी हर सुबह की शुरुआत तुमसे हो, और हर रात का खूबसूरत ख्वाब तुम हो। 💕"
+],
+en:[
+"You are the most beautiful feeling in my life. I want to cherish you forever. ❤️",
+"Your smile makes my world brighter. Keep smiling and stay happy always. 💖",
+"Among a thousand wishes, my only wish is to have you by my side. 🌹",
+"You are my favorite thought, my sweetest dream, and my happiest feeling. ❤️",
+"Every sunrise feels special when I think of you. You mean so much to me. 💕"
+]
+};
 
 document.querySelectorAll(".theme").forEach(btn=>{
 btn.addEventListener("click",()=>{
-document.querySelectorAll(".theme").forEach(b=>{
-b.classList.remove("active");
-});
+document.querySelectorAll(".theme").forEach(b=>b.classList.remove("active"));
 btn.classList.add("active");
 selectedTheme=btn.dataset.theme;
 });
 });
 
 function createCard(){
+senderName=document.getElementById("sender").value.trim();
+receiverName=document.getElementById("receiver").value.trim();
 
-const sender=document.getElementById("sender").value.trim();
-const receiver=document.getElementById("receiver").value.trim();
-
-if(!sender || !receiver){
+if(!senderName||!receiverName){
 alert("Please enter both names ❤️");
 return;
 }
 
-const params=new URLSearchParams();
-params.set("from",sender);
-params.set("to",receiver);
-params.set("theme",selectedTheme);
+const p=new URLSearchParams();
+p.set("from",senderName);
+p.set("to",receiverName);
+p.set("theme",selectedTheme);
+p.set("lang",currentLanguage);
 
-cardLink=location.origin+location.pathname+"?"+params.toString();
-
-showCard(sender,receiver,selectedTheme);
+cardLink=location.origin+location.pathname+"?"+p.toString();
+showCard(senderName,receiverName,selectedTheme,currentLanguage);
 }
 
-function showCard(sender,receiver,theme){
-
+function showCard(from,to,theme,lang){
+senderName=from;
+receiverName=to;
+selectedTheme=theme;
 document.getElementById("createScreen").style.display="none";
 document.getElementById("cardScreen").style.display="block";
-
-const card=document.getElementById("card");
-card.className="card "+theme;
-
-document.getElementById("girlName").textContent=
-"Dear "+receiver+" ❤️";
-
-document.getElementById("fromName").textContent=
-"With Love, "+sender+" 💌";
-
-document.getElementById("loveText").textContent=
-" "+receiver+", you are very special. Sending you lots of love and happiness! ❤️";
-
+document.getElementById("card").className="card "+theme;
+setLanguage(lang);
 document.getElementById("envelopeScreen").style.display="block";
 document.getElementById("loveMessage").style.display="none";
-
 window.scrollTo(0,0);
 }
 
-function openCard(){
+function setLanguage(lang){
+currentLanguage=lang;
+document.getElementById("hindiBtn").classList.toggle("active",lang==="hi");
+document.getElementById("englishBtn").classList.toggle("active",lang==="en");
 
+document.getElementById("letterTitle").textContent=
+lang==="hi"?"तुम्हारे लिए एक खत":"A Letter For You";
+document.getElementById("letterSubtitle").textContent=
+lang==="hi"?"किसी ने तुम्हारे लिए कुछ खास भेजा है!":"Someone has sent something special for you!";
+document.getElementById("openButton").textContent=
+lang==="hi"?"खोलें ❤️":"Open My Love Letter ❤️";
+document.getElementById("loveTitle").textContent=
+lang==="hi"?"मैं तुमसे प्यार करता हूँ ❤️":"I LOVE YOU ❤️";
+document.getElementById("girlName").textContent=
+lang==="hi"?"प्रिय "+receiverName+" ❤️":"Dear "+receiverName+" ❤️";
+document.getElementById("fromName").textContent=
+lang==="hi"?"तुम्हारा, "+senderName+" 💌":"With Love, "+senderName+" 💌";
+document.getElementById("poem").textContent=
+poems[lang][0];
+}
+
+function openCard(){
+const poemList=poems[currentLanguage];
+const randomPoem=poemList[Math.floor(Math.random()*poemList.length)];
+document.getElementById("poem").textContent=randomPoem;
 document.getElementById("envelopeScreen").style.display="none";
 document.getElementById("loveMessage").style.display="block";
-
 }
 
 function shareWhatsApp(){
-
 if(!cardLink){
 alert("Please create a card first!");
 return;
 }
-
-const text="❤️ I have made a special greeting card for you! Open it here: "+cardLink;
-
+const text="❤️ A special LoveCard for you! Open it here: "+cardLink;
 window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
-
 }
 
 async function copyLink(){
-
-if(!cardLink){
-alert("Please create a card first!");
-return;
-}
-
+if(!cardLink)return alert("Please create a card first!");
 try{
 await navigator.clipboard.writeText(cardLink);
 alert("Card link copied! ❤️");
 }catch(e){
 prompt("Copy your card link:",cardLink);
 }
-
 }
-
-// Open shared card automatically
 
 const params=new URLSearchParams(location.search);
 const from=params.get("from");
 const to=params.get("to");
 const theme=params.get("theme");
-
-if(from && to){
-const allowed=["red","pink","gold","purple","rose"];
-const safeTheme=allowed.includes(theme)?theme:"red";
-
+const lang=params.get("lang");
+if(from&&to){
+const safeTheme=["red","pink","gold","purple","rose"].includes(theme)?theme:"red";
+const safeLang=lang==="en"?"en":"hi";
 cardLink=location.href;
-showCard(from,to,safeTheme);
+showCard(from,to,safeTheme,safeLang);
 }
-
 </script>
 </body>
 </html>
